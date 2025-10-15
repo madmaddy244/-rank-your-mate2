@@ -1,0 +1,44 @@
+{
+  "name": "friend-ranking-app",
+  "version": "1.0.0",
+  "main": "main.js",
+  "description": "Desktop application to rank friends based on marks and attendance",
+  "author": "Your Name",
+  "license": "ISC",
+  "scripts": {
+    "start": "electron .",
+    "preview": "node server.js",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.friendranking.app",
+    "productName": "Friend Ranking System",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "styles.css",
+      "renderer.js",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "icon.png"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "icon.png"
+    }
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1",
+    "electron": "^38.3.0",
+    "electron-builder": "^26.0.12"
+  }
+}

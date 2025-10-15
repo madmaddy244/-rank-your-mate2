@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friend Ranking System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Friend Ranking System</h1>
+            <p>Rank your friends based on marks and attendance</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <h2>Add Friend Data</h2>
+                <form id="friendForm">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" required placeholder="Enter friend's name">
+                    </div>
+                    <div class="form-group">
+                        <label for="marks">Marks (0-100):</label>
+                        <input type="number" id="marks" min="0" max="100" required placeholder="Enter marks">
+                    </div>
+                    <div class="form-group">
+                        <label for="attendance">Attendance % (0-100):</label>
+                        <input type="number" id="attendance" min="0" max="100" required placeholder="Enter attendance %">
+                    </div>
+                    <button type="submit" class="btn-primary">Add Friend</button>
+                </form>
+            </div>
+
+            <div class="ranking-section">
+                <h2>Rankings</h2>
+                <div id="rankingList" class="ranking-list">
+                    <p class="placeholder">No data yet. Add friends to see rankings!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-section">
+            <h2>Performance Visualizations</h2>
+            <div class="charts-container">
+                <div class="chart-box">
+                    <h3>Combined Performance</h3>
+                    <canvas id="performanceChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>Marks vs Attendance</h3>
+                    <canvas id="scatterChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>Individual Metrics</h3>
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="node_modules/chart.js/dist/chart.umd.js"></script>
+    <script src="renderer.js"></script>
+</body>
+</html>
